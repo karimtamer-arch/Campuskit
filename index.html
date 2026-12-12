@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>CampusKit</title>
+<meta name="description" content="CampusKit sells ready-made study bundles for university students: pens, notebooks, highlighters, sticky notes and more. Order in one chat on Instagram or WhatsApp and pick up on campus within 48 hours.">
+<link rel="icon" type="image/png" href="logo-mark.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: a notebook page. Graph-paper hero with a bundle "receipt" card, then ruled sections, then the order steps. */
+:root {
+  --paper: #F4F7FB;
+  --card: #FFFFFF;
+  --ink: #13203B;
+  --ink-soft: #4A5778;
+  --line: #DCE3EF;
+  --pen: #2B59E8;
+  --margin: #E5484D;
+  --hl-band: #FFE14D;
+  --on-hl: #13203B;
+  --btn-bg: #13203B;
+  --btn-fg: #FFFFFF;
+  --f-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0E1525; --card: #17213A; --ink: #EEF2FA; --ink-soft: #A7B2CE; --line: #222F4D;
+    --pen: #8AA8FF; --margin: #FF7A7F; --hl-band: rgba(255,225,77,.38); --btn-bg: #FFE14D; --btn-fg: #13203B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0E1525; --card: #17213A; --ink: #EEF2FA; --ink-soft: #A7B2CE; --line: #222F4D;
+  --pen: #8AA8FF; --margin: #FF7A7F; --hl-band: rgba(255,225,77,.38); --btn-bg: #FFE14D; --btn-fg: #13203B;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1080px; margin-inline: auto; }
+.hl { background: linear-gradient(transparent 58%, var(--hl-band) 58% 94%, transparent 94%); padding-inline: .12em; margin-inline: -.12em; }
+.label { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+/* header */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1.1rem; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 1.45rem; text-decoration: none; letter-spacing: -0.02em; }
+.brand { display: block; line-height: 0; }
+.logo { display: block; height: 52px; width: auto; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo { filter: brightness(0) invert(1); } }
+:root[data-theme="dark"] .logo { filter: brightness(0) invert(1); }
+.nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .95rem; }
+.nav a { text-decoration: none; color: var(--ink-soft); padding-block: .25rem; }
+.nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* hero */
+.hero { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 28px 28px; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); border-block: 1px solid var(--line); }
+.hero-in { max-width: 1080px; margin-inline: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2.5rem; align-items: center; padding-block: 3.5rem 4rem; }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); font-weight: 800; }
+.hero .lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 34rem; margin-top: 1.25rem; }
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem var(--f-body); background: var(--btn-bg); color: var(--btn-fg); border: 2px solid var(--btn-bg); border-radius: 6px; padding: .8rem 1.3rem; text-decoration: none; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn:hover { transform: translateY(-1px); }
+.note { margin-top: 1.1rem; font-size: .9rem; color: var(--ink-soft); }
+
+.sheet { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1.5rem; padding-inline-start: 3.4rem; box-shadow: 6px 6px 0 var(--line); min-width: 0; }
+.sheet::before { content: ""; position: absolute; inset-inline-start: 2.5rem; top: 0; bottom: 0; width: 2px; background: var(--margin); opacity: .75; }
+.sheet h2 { font-size: 1.5rem; }
+.sheet .label { display: block; margin-bottom: .35rem; }
+.kit { list-style: none; margin: 1.1rem 0 1.2rem; padding: 0; }
+.kit li { display: flex; gap: .7rem; padding-block: .5rem; border-bottom: 1px dashed var(--line); }
+.kit li::before { content: "\2713"; color: var(--pen); font-weight: 700; }
+.sum { display: grid; gap: .35rem; }
+.sum div { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--f-mono); font-size: .95rem; font-variant-numeric: tabular-nums; }
+.sum .was { color: var(--ink-soft); text-decoration: line-through; }
+.sum .now { font-size: 1.35rem; font-weight: 500; color: var(--ink); }
+.sum .save { color: var(--pen); }
+
+/* sections */
+section { padding-block: 4.5rem 1rem; }
+.head { display: grid; gap: .8rem; margin-bottom: 2rem; max-width: 40rem; }
+.head h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: 700; }
+.head p { color: var(--ink-soft); }
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; display: flex; flex-direction: column; gap: .85rem; min-width: 0; }
+.card.main { border: 2px solid var(--ink); }
+.card h3 { font-size: 1.4rem; font-weight: 700; }
+.card ul { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: .25rem; }
+.price { font-family: var(--f-mono); font-size: 1.6rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.price small { font-size: .85rem; color: var(--ink-soft); }
+.tag { align-self: flex-start; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; background: var(--hl-band); color: var(--on-hl); padding: .15rem .5rem; border-radius: 3px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag { color: var(--ink); } }
+:root[data-theme="dark"] .tag { color: var(--ink); }
+.card p { color: var(--ink-soft); }
+
+.stats { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-bottom: 1.5rem; }
+.stat { border-top: 3px solid var(--ink); padding-top: .8rem; }
+.stat b { display: block; font-family: var(--f-display); font-size: 3rem; font-weight: 800; line-height: 1; }
+.stat span { display: block; margin-top: .4rem; color: var(--ink-soft); font-size: .95rem; }
+.why { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 2.5rem; }
+.why h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .3rem; }
+.why p { color: var(--ink-soft); }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--card); margin-top: 2.5rem; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .95rem; }
+th, td { text-align: start; padding: .85rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 700; }
+caption { text-align: start; padding: .9rem 1rem 0; font-weight: 700; font-family: var(--f-display); font-size: 1.1rem; }
+
+.green { background: var(--card); border-block: 1px solid var(--line); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); margin-top: 4.5rem; padding-block: 1px; }
+.green section { padding-block: 4rem; }
+.leaf { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.leaf div { border-inline-start: 3px solid var(--hl-band); padding-inline-start: 1rem; }
+.leaf h3 { font-size: 1.1rem; margin-bottom: .25rem; font-weight: 700; }
+.leaf p { color: var(--ink-soft); }
+
+.order { max-width: 40rem; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.4rem 1fr; gap: .9rem; }
+.steps li::before { content: counter(s); font-family: var(--f-display); font-weight: 800; font-size: 1.3rem; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; background: var(--btn-bg); color: var(--btn-fg); border-radius: 50%; }
+.steps b { display: block; font-size: 1.05rem; }
+.steps span { color: var(--ink-soft); }
+.contact { display: none; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.contact.on { display: flex; }
+
+
+.faq { display: grid; gap: .75rem; max-width: 44rem; }
+.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0 1.1rem; }
+.faq summary { cursor: pointer; list-style: none; padding: 1rem 0; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--f-mono); font-size: 1.3rem; line-height: 1; color: var(--pen); flex: none; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--ink-soft); padding-bottom: 1rem; }
+
+.crew { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+.crew .card { gap: .35rem; }
+.crew h3 { font-size: 1.15rem; }
+.role { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--pen); }
+.crew p { font-size: .92rem; }
+
+.card .btn.wa { margin-top: auto; align-self: flex-start; padding: .6rem 1.1rem; font-size: .95rem; }
+.fab { display: none; position: fixed; z-index: 20; inset-inline-end: max(16px, env(safe-area-inset-right, 0px), env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--btn-bg); color: var(--btn-fg); font: 700 .95rem var(--f-body); text-decoration: none; padding: .8rem 1.2rem; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+@media (max-width: 720px) { .fab { display: inline-flex; } footer { padding-bottom: 6rem; } }
+.build { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+.items { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: .4rem 1.25rem; min-width: 0; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .75rem; border-bottom: 1px dashed var(--line); }
+.row:last-child { border-bottom: 0; }
+.step { display: flex; align-items: center; gap: .5rem; }
+.step button { width: 2.25rem; height: 2.25rem; border-radius: 6px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: 700 1.1rem var(--f-body); cursor: pointer; }
+.step button:hover { background: var(--line); }
+.step output { min-width: 1.8rem; text-align: center; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.list { background: var(--card); border: 2px solid var(--ink); border-radius: 8px; padding: 1.5rem; display: grid; gap: 1rem; min-width: 0; }
+.list h3 { font-size: 1.35rem; }
+.list ul { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: .25rem; }
+.list .empty { list-style: none; margin-inline-start: -1.1rem; color: var(--ink-soft); }
+.list .btn { justify-self: start; }
+.total { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-top: .75rem; font-family: var(--f-mono); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.pr { display: block; font-family: var(--f-mono); font-size: .78rem; color: var(--ink-soft); }
+.list .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.hand { margin-top: 1.75rem; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem 1.4rem; display: grid; gap: .5rem; }
+.hand h3 { font-size: 1.2rem; }
+.hand ul { margin: 0; padding-inline-start: 1.1rem; }
+.hand p { color: var(--ink-soft); }
+.lang { font: 600 .9rem "Cairo", var(--f-body); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .25rem .9rem; cursor: pointer; }
+.lang:hover { border-color: var(--ink); }
+.social { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-bottom: .4rem; }
+.social a { font-weight: 700; color: var(--ink); text-underline-offset: 4px; }
+:root[dir="rtl"] { --f-display: "Cairo", "Segoe UI", Tahoma, system-ui, sans-serif; --f-body: "Cairo", "Segoe UI", Tahoma, system-ui, sans-serif; --f-mono: "Cairo", "Segoe UI", Tahoma, system-ui, sans-serif; }
+:root[dir="rtl"] h1, :root[dir="rtl"] h2, :root[dir="rtl"] h3 { letter-spacing: 0; line-height: 1.3; }
+:root[dir="rtl"] .label, :root[dir="rtl"] .tag, :root[dir="rtl"] .role, :root[dir="rtl"] th { letter-spacing: 0; text-transform: none; font-size: .85rem; }
+:root[dir="rtl"] body { line-height: 1.75; }
+.foot-logo { height: auto; width: 220px; max-width: 100%; margin-bottom: .6rem; }
+footer { margin-top: 5rem; padding-block: 2rem 2.5rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: .9rem; display: grid; gap: .4rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="CampusKit home"><img class="logo" src="logo-mark.png" alt="CampusKit" width="94" height="52"></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#bundles" data-ar="الباقات">Bundles</a>
+      <a href="#build" data-ar="كوّن كيتك">Build a kit</a>
+      <a href="#why" data-ar="لماذا CampusKit">Why CampusKit</a>
+      <a href="#green" data-ar="منتجات صديقة للبيئة">Eco range</a>
+      <a href="#order" data-ar="اطلب">Order</a>
+      <a href="#faq" data-ar="الأسئلة الشائعة">FAQ</a>
+      <a href="#team" data-ar="الفريق">Team</a>
+      <button type="button" class="lang" id="lang" lang="ar" aria-label="Switch to Arabic">العربية</button>
+    </nav>
+  </header>
+</div>
+
+<div class="hero" id="top">
+  <div class="hero-in">
+    <div>
+      <p class="label" style="margin-bottom:1rem" data-ar="باقات مذاكرة لطلاب الجامعة">Study bundles for university students</p>
+      <h1 data-ar="كيت واحد. طلب واحد. <span class='hl'>وتستلمه داخل الجامعة.</span>">One kit. One order. <span class="hl">Delivered on campus.</span></h1>
+      <p class="lead" data-ar="أقلام وكراسات وهايلايتر وورق ملاحظات وغيرها، كلها معاً في باقة واحدة بسعر عادل. اطلب في محادثة واحدة وتستلم طلبك داخل الجامعة خلال 48 ساعة.">Pens, notebooks, highlighters, sticky notes and the rest, packed together at a fair price. Order in one chat and get it on campus within 48 hours.</p>
+      <div class="cta">
+        <a class="btn" href="#order" data-ar="اطلب كيتاً">Order a kit</a>
+        <a class="btn ghost" href="#bundles" data-ar="شاهد الباقات">See the bundles</a>
+      </div>
+      <p class="note" data-ar="نبيع عبر إنستجرام وواتساب. تستلم طلبك من أحد ثلاثة أماكن داخل الجامعة.">Sold on Instagram and WhatsApp. Pick up at one of three spots on campus.</p>
+    </div>
+    <div class="sheet" aria-label="What is in the Starter Bundle">
+      <span class="label" data-ar="باقة البداية">Starter Bundle</span>
+      <h2 data-ar="كل ما تحتاجه في الأسبوع الأول">Everything for week one</h2>
+      <ul class="kit">
+        <li data-ar="3 أقلام">3 pens</li>
+        <li data-ar="2 كراسة A5">2 A5 notebooks</li>
+        <li data-ar="2 قلم هايلايتر">2 highlighters</li>
+        <li data-ar="ورق ملاحظات لاصق">Sticky notes</li>
+        <li data-ar="مقلمة">Pencil pouch</li>
+      </ul>
+      <div class="sum">
+        <div class="was"><span data-ar="السعر عند الشراء منفصلة">Bought separately</span><span data-ar="164 جنيه">164 EGP</span></div>
+        <div class="now"><span data-ar="كيت CampusKit">CampusKit kit</span><span data-ar="150 جنيه">150 EGP</span></div>
+        <div class="save"><span data-ar="توفّر">You keep</span><span data-ar="14 جنيه">14 EGP</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="bundles">
+    <div class="head">
+      <p class="label" data-ar="الباقات">Bundles</p>
+      <h2 data-ar="اختر كيتاً جاهزاً أو كوّن كيتك بنفسك">Pick a kit, or build your own</h2>
+      <p data-ar="كل باقة مصممة لتناسب طريقة مذاكرة الطلاب. لا حاجة للمقارنة ولا للتنقل بين المحلات داخل الجامعة.">Each bundle is made for how students study. Nothing to compare, nothing to chase around campus.</p>
+    </div>
+    <div class="grid">
+      <article class="card main">
+        <span class="tag" data-ar="البداية">Starter</span>
+        <h3 data-ar="باقة البداية">Starter Bundle</h3>
+        <div class="price">150 <small data-ar="جنيه">EGP</small></div>
+        <ul>
+          <li data-ar="3 أقلام">3 pens</li>
+          <li data-ar="2 كراسة A5">2 A5 notebooks</li>
+          <li data-ar="2 قلم هايلايتر">2 highlighters</li>
+          <li data-ar="ورق ملاحظات لاصق">Sticky notes</li>
+          <li data-ar="مقلمة">Pencil pouch</li>
+        </ul>
+        <a class="btn wa" data-wa="Hi CampusKit, I'd like the Starter Bundle." data-wa-ar="مرحباً CampusKit، أود طلب باقة البداية." href="#order" data-ar="اطلب عبر واتساب">Order on WhatsApp</a>
+      </article>
+      <article class="card">
+        <span class="tag" data-ar="لأسابيع الامتحانات">For exam weeks</span>
+        <h3 data-ar="باقة الامتحانات">Exam Bundle</h3>
+        <div class="price">130 <small data-ar="جنيه">EGP</small></div>
+        <ul>
+          <li data-ar="2 قلم هايلايتر">2 highlighters</li>
+          <li data-ar="2 أقلام">2 pens</li>
+          <li data-ar="ورق ملاحظات لاصق">Sticky notes</li>
+          <li data-ar="بطاقات مراجعة">Index cards</li>
+          <li data-ar="2 كراسة مراجعة">2 revision notebooks</li>
+        </ul>
+        <a class="btn wa" data-wa="Hi CampusKit, I'd like the Exam Bundle." data-wa-ar="مرحباً CampusKit، أود طلب باقة الامتحانات." href="#order" data-ar="اطلب عبر واتساب">Order on WhatsApp</a>
+      </article>
+      <article class="card">
+        <span class="tag" data-ar="مرن">Flexible</span>
+        <h3 data-ar="قطع منفردة وكيت مخصص">Singles &amp; Custom</h3>
+        <p data-ar="تحتاج قلم هايلايتر واحداً فقط؟ أي منتج يُباع منفرداً.">Need one highlighter and nothing else? Any item is sold alone.</p>
+        <ul>
+          <li data-ar="كوّن كيتك بنفسك">Build-your-own kit</li>
+          <li data-ar="طلبات جماعية للأندية والمجموعات الدراسية">Group orders for clubs and classes</li>
+        </ul>
+        <a class="btn" href="#build" data-ar="كوّن كيتك">Build your kit</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="head">
+      <p class="label" data-ar="كوّن كيتك">Build a kit</p>
+      <h2 data-ar="اصنع كيتك بنفسك">Make your own kit</h2>
+      <p data-ar="اختر ما تحتاجه وأرسل القائمة إلينا عبر واتساب. نؤكد لك الإجمالي النهائي في المحادثة قبل تجهيز طلبك.">Choose what you need and send the list to us on WhatsApp. We confirm the final total in the chat before we pack your order.</p>
+    </div>
+    <div class="build">
+      <div class="items" id="items" aria-label="Items for your kit"></div>
+      <div class="list">
+        <h3 data-ar="قائمتك">Your list</h3>
+        <ul id="list-out"></ul>
+        <div class="total"><span data-ar="الإجمالي">Total</span><span id="total-val">0 EGP</span></div>
+        <a class="btn" id="send" href="#build" data-ar="أرسل قائمتي عبر واتساب">Send my list on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="head">
+      <p class="label" data-ar="لماذا CampusKit">Why CampusKit</p>
+      <h2 data-ar="الطلاب أخبرونا بما يُبطئهم">Students told us what slows them down</h2>
+      <p data-ar="استطلعنا آراء 25 طالباً جامعياً قبل أن نبدأ. السعر والوقت كانا أكثر ما تكرر.">We surveyed 25 university students before we started. Price and time came up again and again.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>84%</b><span data-ar="يفضلون باقة كاملة">prefer a full bundle</span></div>
+      <div class="stat"><b>84%</b><span data-ar="سيطلبون أدواتهم للتسليم داخل الجامعة">would order supplies for campus delivery</span></div>
+      <div class="stat"><b>68%</b><span data-ar="يقضون 30 دقيقة أو أكثر في شراء الأدوات">spend 30+ minutes buying supplies</span></div>
+      <div class="stat"><b>48%</b><span data-ar="يرون أن ارتفاع الأسعار هو المشكلة الرئيسية">name high prices as the main problem</span></div>
+    </div>
+    <p data-ar="كل طالب سألناه قال إن سرعة التسليم مهمة، لذلك نعد بـ<span class='hl'>التسليم خلال 48 ساعة</span>.">Every student we asked said fast delivery matters, so we promise <span class="hl">delivery within 48 hours</span>.</p>
+
+    <div class="why">
+      <div><h3 data-ar="يوفر الوقت">Saves time</h3><p data-ar="طلب واحد يغنيك عن عدة جولات بين المحلات.">One order replaces several trips to different shops.</p></div>
+      <div><h3 data-ar="يوفر المال">Saves money</h3><p data-ar="باقة البداية بسعر 150 جنيه. نفس المنتجات منفصلة بسعر 164 جنيه.">The Starter Bundle costs 150 EGP. The same items separately cost 164 EGP.</p></div>
+      <div><h3 data-ar="سهل الطلب">Easy to order</h3><p data-ar="تحدث معنا وأكّد الطلب ثم استلمه داخل الجامعة. الأمر يستغرق دقائق.">Chat with us, confirm, and collect on campus. It takes minutes.</p></div>
+      <div><h3 data-ar="يديره طلاب">Run by students</h3><p data-ar="نعرف ما يحتاجه الفصل الدراسي، ونرد بسرعة.">We know what a semester needs, and we reply fast.</p></div>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <caption data-ar="كيف نقارن بالآخرين">How we compare</caption>
+        <thead><tr><th data-ar="أين يشتري الطلاب">Where students buy</th><th data-ar="كيف يعمل">How it works</th><th>CampusKit</th></tr></thead>
+        <tbody>
+          <tr><td data-ar="مكتبات الجامعة ومحلات الأدوات المكتبية">Campus bookstores and stationery shops</td><td data-ar="قطع منفردة داخل المتجر، مواعيد ثابتة، أسعار أعلى، ومخزون محدود">Single items in store, fixed hours, higher prices, limited stock</td><td data-ar="كيتات جاهزة، الطلب بمحادثة، وسعر باقة أقل">Ready-made kits, order by chat, lower bundle price</td></tr>
+          <tr><td>Jumia</td><td data-ar="تشكيلة واسعة من بائعين كثر، مع رسوم شحن وانتظار للتوصيل">Wide range from many sellers, with shipping fees and a delivery wait</td><td data-ar="تسليم داخل الجامعة خلال 48 ساعة، وكيتات مصممة للمذاكرة">Campus hand-off within 48 hours, kits built for study</td></tr>
+          <tr><td>Amazon</td><td data-ar="تشكيلة ضخمة، والمنتجات تُباع منفصلة، وغير موجهة للطلاب">Huge range, items sold separately, not student-focused</td><td data-ar="باقات مختارة للطلاب وخدمة شخصية">Curated student bundles and personal service</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<div class="green" id="green">
+  <div class="wrap">
+    <section>
+      <div class="head">
+        <p class="label" data-ar="منتجات صديقة للبيئة">Eco range</p>
+        <h2 data-ar="أكياس بلاستيك أقل، ونفايات أقل">Fewer plastic bags, less waste</h2>
+        <p data-ar="نوسّع كل فصل دراسي مجموعة المنتجات المعاد تدويرها والقابلة لإعادة التعبئة.">We are growing the recycled and refillable range every term.</p>
+      </div>
+      <div class="leaf">
+        <div><h3 data-ar="معاد تدويره وقابل لإعادة التعبئة">Recycled and refillable</h3><p data-ar="كراسات من ورق معاد تدويره وأقلام قابلة لإعادة التعبئة.">Recycled-paper notebooks and refillable pens.</p></div>
+        <div><h3 data-ar="تغليف بلا بلاستيك">Plastic-free packing</h3><p data-ar="غلاف ورقي ومقلمة قابلة لإعادة الاستخدام بدلاً من الأكياس البلاستيكية.">Paper wrap and a reusable pouch instead of plastic bags.</p></div>
+        <div><h3 data-ar="رحلات توصيل أقل">Fewer deliveries</h3><p data-ar="نشتري بالجملة، فتقل رحلات إدخال المخزون.">We buy in bulk, so there are fewer trips to bring stock in.</p></div>
+        <div><h3 data-ar="إعادة التعبئة والإرجاع">Refill and return</h3><p data-ar="عروض إعادة التعبئة والإرجاع تُبقي الأقلام والمقالم قيد الاستخدام.">Refill and return offers keep pens and pouches in use.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="order">
+    <div class="head">
+      <p class="label" data-ar="اطلب">Order</p>
+      <h2 data-ar="اطلب في محادثة واحدة">Order in one chat</h2>
+      <p data-ar="أرسل لنا رسالة على إنستجرام أو واتساب.">Send us a message on Instagram or WhatsApp.</p>
+    </div>
+    <div class="order">
+      <div>
+        <ol class="steps">
+          <li><div><b data-ar="تحدث معنا">Chat</b><span data-ar="أخبرنا بالكيت الذي تريده، أو اكتب المنتجات إن أردت كيتاً مخصصاً.">Tell us which kit you want, or list the items for a custom one.</span></div></li>
+          <li><div><b data-ar="التأكيد">Confirm</b><span data-ar="نتأكد من توفر المنتجات ونؤكد السعر ونتفق على مكان الاستلام.">We check stock, confirm the price and agree on your pick-up spot.</span></div></li>
+          <li><div><b data-ar="التجهيز">Pack</b><span data-ar="نجهّز كيتك في غلاف ورقي مع مقلمة قابلة لإعادة الاستخدام.">Your kit is packed in paper wrap with a reusable pouch.</span></div></li>
+          <li><div><b data-ar="التسليم">Hand over</b><span data-ar="تستلمه داخل الجامعة خلال 48 ساعة.">You pick it up on campus within 48 hours.</span></div></li>
+        </ol>
+        <div class="hand">
+          <span class="label" data-ar="التسليم">Handover</span>
+          <h3 data-ar="أين ومتى">Where and when</h3>
+          <ul>
+            <li data-ar="أمام المبنى D">In front of Building D</li>
+            <li data-ar="الساحة القديمة">The old plaza</li>
+            <li data-ar="أمام سوبر ماركت Quick">In front of Quick supermarket</li>
+          </ul>
+          <p data-ar="نسلّم الطلبات من 12 ظهراً إلى 1 ظهراً، من الأحد إلى الخميس.">We hand over orders from 12 pm to 1 pm, Sunday to Thursday.</p>
+        </div>
+        <div class="contact" id="contact"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="head">
+      <p class="label" data-ar="الأسئلة الشائعة">FAQ</p>
+      <h2 data-ar="إجابات سريعة">Quick answers</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary data-ar="كيف أطلب؟">How do I order?</summary>
+        <p data-ar="أرسل لنا رسالة على إنستجرام أو واتساب. أخبرنا بالكيت الذي تريده، ونؤكد السعر، ثم نجهّز طلبك.">Send us a message on Instagram or WhatsApp. Tell us which kit you want, we confirm the price, and we pack it for you.</p>
+      </details>
+      <details>
+        <summary data-ar="كم يستغرق وصول طلبي؟">How long until I get my order?</summary>
+        <p data-ar="نسلّم طلبك داخل الجامعة خلال 48 ساعة.">We hand your order over on campus within 48 hours.</p>
+      </details>
+      <details>
+        <summary data-ar="أين ومتى أستلم طلبي؟">Where and when do I get my order?</summary>
+        <p data-ar="نسلّم الطلبات أمام المبنى D وفي الساحة القديمة وأمام سوبر ماركت Quick، من 12 ظهراً إلى 1 ظهراً، من الأحد إلى الخميس.">We hand over orders in front of Building D, in the old plaza and in front of Quick supermarket, from 12 pm to 1 pm, Sunday to Thursday.</p>
+      </details>
+      <details>
+        <summary data-ar="هل هو استلام أم توصيل؟">Is it pick-up or delivery?</summary>
+        <p data-ar="استلام. تستلم طلبك من أحد أماكننا الثلاثة داخل الجامعة، ونتفق على المكان في المحادثة.">Pick-up. You collect your order at one of our three spots on campus, and we agree on which one in the chat.</p>
+      </details>
+      <details>
+        <summary data-ar="كيف أدفع؟">How do I pay?</summary>
+        <p data-ar="يمكنك الدفع نقداً عند الاستلام أو عبر إنستا باي. نؤكد السعر وطريقة الدفع في المحادثة قبل تجهيز طلبك، فلا مفاجآت.">You can pay by cash on delivery or by InstaPay. We confirm the price and your payment choice in the chat before we pack your order, so there are no surprises.</p>
+      </details>
+      <details>
+        <summary data-ar="هل يمكنني شراء قطعة واحدة أو تكوين كيت بنفسي؟">Can I buy one item or make my own kit?</summary>
+        <p data-ar="نعم. أي منتج يُباع منفرداً، ويمكنك تكوين كيتك من المنتجات المتوفرة لدينا.">Yes. Any item is sold alone, and you can build your own kit from the items we stock.</p>
+      </details>
+      <details>
+        <summary data-ar="ماذا لو احتجت شيئاً غير موجود في الباقات؟">What if I need something that is not in a bundle?</summary>
+        <p data-ar="اطلبه منا في المحادثة. نضيف إلى تشكيلتنا المنتجات التي يطلبها الطلاب.">Ask us in the chat. We add the items students ask for to our range.</p>
+      </details>
+      <details>
+        <summary data-ar="هل تقبلون الطلبات الجماعية للأندية والمجموعات الدراسية؟">Do you take group orders for clubs and classes?</summary>
+        <p data-ar="نعم. أخبرنا باحتياجات ناديك أو مجموعتك وسنرسل لك سعر الجملة.">Yes. Message us with what your club or class needs and we will quote a bulk price.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="head">
+      <p class="label" data-ar="الفريق">Team</p>
+      <h2 data-ar="خمسة طلاب، أربع مهام">Five students, four jobs</h2>
+      <p data-ar="خمسة طلاب يبنون متجر المذاكرة الذي تمنّينا وجوده، كيتاً بعد كيت.">Five students building the study shop we wished we had, one kit at a time.</p>
+    </div>
+    <div class="crew">
+      <article class="card"><span class="role" data-ar="منسق الفريق">Team Coordinator</span><h3>Karim Tamer</h3><p data-ar="يُبقي الأقسام الأربعة على خطة واحدة.">Keeps the four departments on one plan.</p></article>
+      <article class="card"><span class="role" data-ar="التوريد والمخزون">Sourcing &amp; Stock</span><h3>Omar Mohamed</h3><p data-ar="الجرد الأسبوعي للمخزون ومتابعة أسعار الموردين.">Weekly stock check and supplier prices.</p></article>
+      <article class="card"><span class="role" data-ar="التسويق والسوشيال ميديا">Marketing &amp; Social</span><h3>Tarek Khaled</h3><p data-ar="ثلاثة منشورات أسبوعياً على إنستجرام.">Three posts a week on Instagram.</p></article>
+      <article class="card"><span class="role" data-ar="المبيعات والتسليم">Sales &amp; Delivery</span><h3>Ahmed Osama</h3><p data-ar="يستقبل الطلبات ويسلّمها داخل الجامعة.">Takes orders and hands them over on campus.</p></article>
+      <article class="card"><span class="role" data-ar="المالية والتقنية">Finance &amp; Tech</span><h3>Ahmed Ayman</h3><p data-ar="يتابع جدول التكاليف ونماذج الطلبات.">Keeps the cost sheet and order forms.</p></article>
+    </div>
+  </section>
+
+  <footer>
+    <img class="logo foot-logo" src="logo-full.png" alt="CampusKit. Study, organize, more." width="220" height="131">
+    <div class="social" id="social"></div>
+    <div data-ar="<b>CampusKit</b> University Essentials. باقات مذاكرة جاهزة لطلاب الجامعة."><b>CampusKit</b> University Essentials. Ready-made study bundles for university students.</div>
+    <div data-ar="مشروع ناشئ يديره طلاب من مقرر BADM 101 (المفاهيم الأساسية في إدارة الأعمال)، وهو مقرر تدرّسه معلمتنا المحبوبة الدكتورة رانيا الجارم.">A student-run start-up from BADM 101, Key Concepts in Business &amp; Management, a course led by our much-loved instructor, Dr. Rania El Garem.</div>
+  </footer>
+</div>
+
+<a class="fab wa" data-wa="Hi CampusKit, I'd like to order." data-wa-ar="مرحباً CampusKit، أود تقديم طلب." href="#order" data-ar="اطلب عبر واتساب">Order on WhatsApp</a>
+
+<script>
+(function () {
+  // Business contact details. The WhatsApp and Instagram buttons are built from these.
+  var CONTACT = { instagram: "campuskit.eg", whatsapp: "+201151260333" };
+
+  var wa = CONTACT.whatsapp.replace(/[^0-9]/g, "");
+  var ig = CONTACT.instagram.replace(/^@/, "");
+  var waLink = function (msg) { return "https://wa.me/" + wa + (msg ? "?text=" + encodeURIComponent(msg) : ""); };
+
+  var T = {
+    en: {
+      igBtn: "Order on Instagram", waBtn: "Order on WhatsApp", igName: "Instagram", waName: "WhatsApp",
+      hiOrder: "Hi CampusKit, I'd like to order.",
+      hiKit: "Hi CampusKit, I'd like a custom kit:",
+      none: "Nothing picked yet.", each: "EGP each", egp: "EGP", total: "Total", times: " x ",
+      fewer: "Fewer ", more: "More ", toggle: "العربية", toggleLabel: "Switch to Arabic", toggleLang: "ar",
+      items: ["Pens", "A5 notebooks", "Highlighters", "Sticky notes", "Pencil pouches", "Index cards", "Revision notebooks"]
+    },
+    ar: {
+      igBtn: "اطلب عبر إنستجرام", waBtn: "اطلب عبر واتساب", igName: "إنستجرام", waName: "واتساب",
+      hiOrder: "مرحباً CampusKit، أود تقديم طلب.",
+      hiKit: "مرحباً CampusKit، أود طلب كيت مخصص:",
+      none: "لم تختر شيئاً بعد.", each: "جنيه للقطعة", egp: "جنيه", total: "الإجمالي", times: " × ",
+      fewer: "تقليل ", more: "زيادة ", toggle: "English", toggleLabel: "التبديل إلى الإنجليزية", toggleLang: "en",
+      items: ["أقلام", "كراسات A5", "أقلام هايلايتر", "ورق ملاحظات لاصق", "مقالم", "بطاقات مراجعة", "كراسات مراجعة"]
+    }
+  };
+  var lang = "en";
+
+  // Kit builder data: price in EGP and how many the student has picked.
+  var PRICES = [10, 28, 12, 20, 34, 20, 30];
+  var QTY = [2, 1, 1, 0, 0, 0, 0];
+  var itemsEl = document.getElementById("items"), listEl = document.getElementById("list-out"),
+      sendEl = document.getElementById("send"), totalEl = document.getElementById("total-val"),
+      contactEl = document.getElementById("contact"), socialEl = document.getElementById("social"),
+      langBtn = document.getElementById("lang");
+
+  function renderContact() {
+    var t = T[lang], html = "", soc = "";
+    if (ig) {
+      html += '<a class="btn" href="https://instagram.com/' + encodeURIComponent(ig) + '">' + t.igBtn + '</a>';
+      soc += '<a href="https://instagram.com/' + encodeURIComponent(ig) + '">' + t.igName + ' @' + ig + '</a>';
+    }
+    if (wa) {
+      html += '<a class="btn ghost" href="' + waLink(t.hiOrder) + '">' + t.waBtn + '</a>';
+      soc += '<a href="' + waLink(t.hiOrder) + '">' + t.waName + '</a>';
+    }
+    contactEl.innerHTML = html;
+    contactEl.classList.toggle("on", !!html);
+    socialEl.innerHTML = soc;
+  }
+
+  function renderBuilder() {
+    var t = T[lang], out = "", lines = [], total = 0;
+    for (var k = 0; k < PRICES.length; k++) {
+      var name = t.items[k];
+      out += '<div class="row"><span>' + name + '<small class="pr">' + PRICES[k] + ' ' + t.each + '</small></span><div class="step">' +
+        '<button type="button" data-k="' + k + '" data-d="-1" aria-label="' + t.fewer + name + '">−</button>' +
+        '<output aria-live="polite">' + QTY[k] + '</output>' +
+        '<button type="button" data-k="' + k + '" data-d="1" aria-label="' + t.more + name + '">+</button></div></div>';
+      if (QTY[k] > 0) { lines.push(QTY[k] + t.times + name + " (" + QTY[k] * PRICES[k] + " " + t.egp + ")"); total += QTY[k] * PRICES[k]; }
+    }
+    itemsEl.innerHTML = out;
+    listEl.innerHTML = lines.length
+      ? lines.map(function (l) { return "<li>" + l + "</li>"; }).join("")
+      : '<li class="empty">' + t.none + '</li>';
+    totalEl.textContent = total + " " + t.egp;
+    if (total > 0 && wa) {
+      sendEl.removeAttribute("aria-disabled");
+      sendEl.href = waLink(t.hiKit + "\n" + lines.map(function (l) { return "- " + l; }).join("\n") + "\n" + t.total + ": " + total + " " + t.egp);
+    } else {
+      sendEl.setAttribute("aria-disabled", "true");
+      sendEl.href = "#build";
+    }
+  }
+
+  function applyLang(next, save) {
+    lang = next;
+    var ar = lang === "ar", t = T[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = ar ? "rtl" : "ltr";
+
+    var els = document.querySelectorAll("[data-ar]");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el.hasAttribute("data-en")) el.setAttribute("data-en", el.innerHTML);
+      el.innerHTML = ar ? el.getAttribute("data-ar") : el.getAttribute("data-en");
+    }
+
+    var nodes = document.querySelectorAll("[data-wa]");
+    for (var j = 0; j < nodes.length; j++) {
+      if (wa) nodes[j].href = waLink(nodes[j].getAttribute(ar ? "data-wa-ar" : "data-wa"));
+      else nodes[j].hidden = true;
+    }
+
+    langBtn.textContent = t.toggle;
+    langBtn.setAttribute("lang", t.toggleLang);
+    langBtn.setAttribute("aria-label", t.toggleLabel);
+    renderContact();
+    renderBuilder();
+    if (save) { try { localStorage.setItem("campuskit-lang", lang); } catch (e) {} }
+  }
+
+  itemsEl.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-k]");
+    if (!b) return;
+    var k = +b.getAttribute("data-k"), d = +b.getAttribute("data-d");
+    QTY[k] = Math.max(0, Math.min(20, QTY[k] + d));
+    renderBuilder();
+    var again = itemsEl.querySelector('button[data-k="' + k + '"][data-d="' + d + '"]');
+    if (again) again.focus();
+  });
+  langBtn.addEventListener("click", function () { applyLang(lang === "ar" ? "en" : "ar", true); });
+
+  var start = "";
+  try { start = localStorage.getItem("campuskit-lang") || ""; } catch (e) {}
+  if (start !== "ar" && start !== "en") {
+    start = /^ar/i.test(navigator.language || "") ? "ar" : "en";
+  }
+  applyLang(start, false);
+})();
+</script>
+</body>
+</html>
